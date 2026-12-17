@@ -11,7 +11,7 @@ object DivinationEngine {
 
     fun tossThreeCoins(): Pair<List<Boolean>, Int> {
         val faces = List(3) { Random.nextBoolean() }
-        val sum = faces.sumOf { if (it) 3 else 2 }
+        val sum = faces.fold(0) { total, face -> total + (if (face) 3 else 2) }
         return faces to sum
     }
 
