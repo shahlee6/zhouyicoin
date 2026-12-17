@@ -292,7 +292,7 @@ class MainActivity : Activity() {
 
     private fun lineName(v: Int) = when (v) { 6 -> "老阴（动爻）"; 7 -> "少阳"; 8 -> "少阴"; else -> "老阳（动爻）" }
 
-    private fun trigramIndex(bits: List<Int>): Int {
+    private fun trigramIndex(bits: List<Boolean>): Int {
         val pattern = (if (bits[0]) 1 else 0) + (if (bits[1]) 2 else 0) + (if (bits[2]) 4 else 0)
         return when (pattern) { 7 -> 0; 3 -> 1; 5 -> 2; 1 -> 3; 6 -> 4; 2 -> 5; 4 -> 6; else -> 7 }
     }
