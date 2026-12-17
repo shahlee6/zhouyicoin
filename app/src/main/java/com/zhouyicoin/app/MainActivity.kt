@@ -291,7 +291,7 @@ class MainActivity : Activity() {
 
         fun ask(index: Int) {
             if (index == 3) {
-                val sum = selected.sumOf { if (it) 3 else 2 }
+                val sum = selected.fold(0) { total, face -> total + (if (face) 3 else 2) }
                 coinViews.forEachIndexed { idx, view ->
                     view.text = if (selected[idx]) "正" else "反"
                 }
