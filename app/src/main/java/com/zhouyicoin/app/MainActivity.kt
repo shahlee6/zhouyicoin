@@ -142,8 +142,7 @@ class MainActivity : Activity() {
             setPadding(dp(20), dp(22), dp(20), dp(28))
         }
         scroll.addView(content)
-        root.addView(scroll, ViewGroup.LayoutParams(-1, 0).apply { height = 0; })
-        (root.layoutParams as? LinearLayout.LayoutParams)?.weight = 1f
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val brand = text("易 · 周易铜钱", 22f, gold, true)
@@ -295,7 +294,7 @@ class MainActivity : Activity() {
 
     private fun trigramIndex(bits: List<Int>): Int {
         val pattern = (if (bits[0]) 1 else 0) + (if (bits[1]) 2 else 0) + (if (bits[2]) 4 else 0)
-        return when (pattern) { 7 -> 0; 3 -> 1; 5 -> 2; 1 -> 3; 2 -> 4; 4 -> 5; 6 -> 6; else -> 7 }
+        return when (pattern) { 7 -> 0; 3 -> 1; 5 -> 2; 1 -> 3; 6 -> 4; 2 -> 5; 4 -> 6; else -> 7 }
     }
 
     private fun hexNumber(values: List<Int>): Int {
