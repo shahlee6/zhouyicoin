@@ -367,6 +367,12 @@ class MainActivity : Activity() {
         mainCard.addView(ui.text(HexagramData.hexMeanings[a.originalNo], 15f, Palette.cream).apply {
             setPadding(0, ui.dp(12), 0, 0)
         })
+        mainCard.addView(ui.text("白话解读", 15f, Palette.gold, true).apply {
+            setPadding(0, ui.dp(16), 0, ui.dp(6))
+        })
+        mainCard.addView(ui.text(ModernInterpretation.explanation(a.originalNo), 14f, Palette.cream).apply {
+            setLineSpacing(ui.dp(3).toFloat(), 1f)
+        })
         body.addView(mainCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = ui.dp(14) })
 
         // 动爻分析与变化轨迹
@@ -397,6 +403,12 @@ class MainActivity : Activity() {
         changeCard.addView(ui.hexDrawing(a.changedLines, highlightMoving = false))
         changeCard.addView(ui.text(HexagramData.hexMeanings[a.changedNo], 14f, Palette.cream).apply {
             setPadding(0, ui.dp(10), 0, 0)
+        })
+        changeCard.addView(ui.text("白话解读", 15f, Palette.gold, true).apply {
+            setPadding(0, ui.dp(16), 0, ui.dp(6))
+        })
+        changeCard.addView(ui.text(ModernInterpretation.explanation(a.changedNo), 14f, Palette.cream).apply {
+            setLineSpacing(ui.dp(3).toFloat(), 1f)
         })
         body.addView(changeCard, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = ui.dp(14) })
 
