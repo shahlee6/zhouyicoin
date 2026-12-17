@@ -257,7 +257,7 @@ class MainActivity : Activity() {
             return
         }
         val faces = List(3) { Random.nextBoolean() }
-        val sum = faces.sumOf { if (it) 3 else 2 }
+        val sum = faces.fold(0) { total, face -> total + (if (face) 3 else 2) }
         lines.add(sum)
         try {
             val vibrator = getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
@@ -275,7 +275,7 @@ class MainActivity : Activity() {
         val labels = arrayOf("第一枚铜钱", "第二枚铜钱", "第三枚铜钱")
         fun ask(index: Int) {
             if (index == 3) {
-                val sum = selected.sumOf { if (it) 3 else 2 }
+                val sum = selected.fold(0) { total, face -> total + (if (face) 3 else 2) }
                 lines.add(sum)
                 renderProgress()
                 Toast.makeText(this, "已记录：${lineName(sum)}", Toast.LENGTH_SHORT).show()
